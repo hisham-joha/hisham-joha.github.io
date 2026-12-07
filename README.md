@@ -1,88 +1,59 @@
-# Hisham Joha — Portfolio
+# Hisham Joha — Oprichter & DevOps Specialist · MnBaladna
 
-Personal portfolio website of **Hisham Joha**, Full-Stack Web Developer based in Heerlen, Netherlands.
+Personal site of **Hisham Joha**, founder and DevOps specialist of [MnBaladna](https://mnbaladna.com) (من بلدنا) — the platform that connects local Arab and international shops and restaurants in the Netherlands with their customers.
 
 🌐 **Live:** [hisham-joha.github.io](https://hisham-joha.github.io)
 
 ---
 
-## About
+## Concept: *The Root*
 
-A single-page portfolio built with pure HTML, CSS, and JavaScript — no frameworks, no build tools. Designed with a dark developer aesthetic, animated particle background, smooth scroll reveals, and a fully responsive layout.
-
----
+As DevOps, Hisham is literally `root`. The page starts from one node — Hisham — and everything MnBaladna branches from it, in the MnBaladna brand: orange `#FF8400`, green `#90CA45`, Poppins, orbit rings and the Dutch-houses skyline.
 
 ## Sections
 
-| # | Section | Description |
-|---|---------|-------------|
-| 01 | **About** | Background, location, languages, and tech stack overview |
-| 02 | **Skills** | Animated skill bars across Backend, Frontend, Database, and DevOps |
-| 03 | **Experience** | Work history timeline from 2018 to present |
-| 04 | **Projects** | Featured projects with live links |
-| 05 | **Contact** | Contact links and mailto form |
+| # | Section | What it shows |
+|---|---------|---------------|
+| 01 | Hero | Name, role, one-line story, links |
+| 02 | Verhaal / Story | From one web shop to a platform, quote, timeline (2017 → now) |
+| 03 | Numbers | Cities, languages, services, apps, since 2021 |
+| 04 | Stamboom / Tree | Hisham → MnBaladna → customers · shop owners · couriers |
+| 05 | Apps | Customer, Store and Delivery apps with real screenshots and store links |
+| 06 | Pers / Press | Omroep Almere, FoodClicks, Twinkle |
+| 07 | Contact | Email, tech profiles, all MnBaladna socials |
 
----
+## Languages
 
-## Featured Projects
+Dutch (default), English and Arabic (RTL). Switch with the buttons in the header, or link directly:
 
-- **[MnBaladna.com](https://mnbaladna.com)** — Laravel eCommerce & multi-vendor marketplace
-- **[MnBaladna Help Center](https://help.mnbaladna.com)** — AI-powered support portal with knowledge base & FAQ
-- **MnBaladna Mobile Apps** — Flutter Android apps on Google Play (Customer · Store · Delivery)
-- **[MnBaladna Web](https://web.mnbaladna.com)** — Flutter Web client
-- **Custom CMS & Admin Dashboard** — Laravel + Livewire real-time panel
-- **Mail Server Setup** — Linux Postfix/Dovecot with SPF, DKIM, DMARC
+- `/` — Nederlands
+- `/?lang=en` — English
+- `/?lang=ar` — العربية
 
----
-
-## Tech Stack
-
-**Backend:** Laravel · PHP · Node.js · Express.js · REST API · WebSocket
-**Frontend:** HTML5 · CSS3 · JavaScript (ES6+) · Alpine.js · Livewire · Blade · Flutter
-**Database:** MySQL · Redis
-**Infrastructure:** Linux · Nginx · Docker · cPanel · Postfix · Dovecot
-
----
-
-## Features
-
-- Animated particle canvas background
-- Typing animation in hero (cycles through developer roles)
-- Scroll-reveal animations on all sections
-- Animated skill bars triggered on scroll
-- Active nav link highlighting per section
-- Back-to-top button
-- Fully responsive (mobile, tablet, desktop)
-- SEO meta tags + Open Graph + Twitter Card
-- Auto-updating copyright year
-
----
+The choice is remembered in `localStorage`. All copy lives in the `T` object at the bottom of `index.html`.
 
 ## Structure
 
 ```
 hisham-joha.github.io/
-└── index.html   # Single file — all HTML, CSS, and JS
+├── index.html        # HTML, CSS, JS and translations — no build step
+└── assets/img/       # photo, MnBaladna logo/mark, app icons & screenshots, skyline, OG image
 ```
 
----
+## SEO
 
-## Local Setup
+- `schema.org/Person` JSON-LD linked to the MnBaladna `Organization`, with press coverage as `subjectOf`
+- Open Graph / Twitter card (`assets/img/og-image.jpg`)
+- `hreflang` alternates for nl / en / ar
+
+## Local preview
 
 ```bash
 git clone https://github.com/hisham-joha/hisham-joha.github.io.git
 cd hisham-joha.github.io
-# Open index.html in any browser — no build step required
+python3 -m http.server 8000   # open http://localhost:8000
 ```
 
 ---
 
-## Contact
-
-- **Email:** h.joha@hotmail.com
-- **GitHub:** [github.com/hisham-joha](https://github.com/hisham-joha)
-- **LinkedIn:** [linkedin.com/in/hishamjoha](https://linkedin.com/in/hishamjoha)
-
----
-
-© 2026 Hisham Joha — All Rights Reserved
+© Hisham Joha · Oprichter van MnBaladna
