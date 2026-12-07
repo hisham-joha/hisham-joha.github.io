@@ -1,1292 +1,261 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hisham Joha — Full-Stack Web Developer</title>
-    <meta name="description" content="Hisham Joha — Full-Stack Web Developer based in the Netherlands. Specialising in Laravel, Node.js, REST APIs, WebSockets and production server management.">
-    <meta name="keywords" content="Hisham Joha, Full-Stack Developer, Laravel, PHP, Node.js, REST API, WebSocket, MySQL, Linux, MnBaladna">
-    <meta name="author" content="Hisham Joha">
-    <meta property="og:title" content="Hisham Joha — Full-Stack Web Developer">
-    <meta property="og:description" content="Building scalable web platforms with Laravel, Node.js & modern real-time systems. Open to freelance and full-time opportunities.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://hisham-joha.github.io">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Hisham Joha — Full-Stack Web Developer">
-    <meta name="twitter:description" content="Building scalable web platforms with Laravel, Node.js & modern real-time systems.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        :root {
-            --bg: #0a0a0f;
-            --bg2: #111118;
-            --bg3: #16161f;
-            --accent: #4a9eff;
-            --accent2: #7ec8ff;
-            --green: #10b981;
-            --text: #e2e2f0;
-            --muted: #8888aa;
-            --border: rgba(74, 158, 255, 0.15);
-            --card: rgba(22, 22, 31, 0.8);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* ─── SCROLLBAR ─────────────────────────────── */
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
-
-        /* ─── CANVAS BG ─────────────────────────────── */
-        #bg-canvas {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 0; opacity: 0.12;
-            pointer-events: none;
-        }
-
-        /* ─── NAVBAR ────────────────────────────────── */
-        nav {
-            position: fixed; top: 0; left: 0; right: 0;
-            z-index: 100;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 18px 60px;
-            backdrop-filter: blur(20px);
-            background: rgba(10, 10, 15, 0.85);
-            border-bottom: 1px solid var(--border);
-            transition: padding 0.3s;
-        }
-        nav.scrolled { padding: 12px 60px; }
-        .nav-logo {
-            font-family: 'Fira Code', monospace;
-            font-size: 1.1em;
-            color: var(--accent2);
-            letter-spacing: 1px;
-        }
-        .nav-logo span { color: var(--green); }
-        .nav-links { display: flex; gap: 35px; list-style: none; }
-        .nav-links a {
-            color: var(--muted); font-size: 0.9em; font-weight: 500;
-            text-decoration: none; letter-spacing: 0.5px;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--text); }
-        .nav-cta {
-            background: var(--accent);
-            color: #fff !important;
-            padding: 8px 20px;
-            border-radius: 6px;
-            transition: background 0.2s, transform 0.2s !important;
-        }
-        .nav-cta:hover { background: var(--accent2) !important; transform: translateY(-1px); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-        .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
-
-        /* ─── HERO ──────────────────────────────────── */
-        #hero {
-            min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
-            padding: 100px 60px 60px;
-            position: relative; z-index: 1;
-        }
-        .hero-inner {
-            max-width: 1100px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 72px;
-            text-align: left;
-        }
-        .hero-content { flex: 1; min-width: 0; }
-        .hero-photo-wrap {
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            opacity: 0;
-            animation: fadeUp 0.7s 0.2s forwards;
-        }
-        .hero-avatar {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid transparent;
-            background:
-                linear-gradient(var(--card), var(--card)) padding-box,
-                linear-gradient(135deg, var(--accent2), var(--green)) border-box;
-            box-shadow: 0 0 40px rgba(74,158,255,0.20), 0 8px 32px rgba(0,0,0,0.4);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .hero-avatar:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 60px rgba(74,158,255,0.35), 0 12px 40px rgba(0,0,0,0.5);
-        }
-        .hero-avatar-label {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78em;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .hero-avatar-label i { color: var(--green); font-size: 0.9em; }
-        .hero-tag {
-            font-family: 'Fira Code', monospace;
-            color: var(--green);
-            font-size: 0.95em;
-            margin-bottom: 18px;
-            display: block;
-            opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
-        }
-        .hero-inner h1 {
-            font-size: clamp(2.8em, 6vw, 5em);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -2px;
-            opacity: 0; animation: fadeUp 0.6s 0.25s forwards;
-        }
-        .hero-inner h1 .name { color: var(--accent2); }
-        .hero-subtitle {
-            font-size: clamp(1.1em, 2.5vw, 1.4em);
-            color: var(--muted);
-            margin-top: 18px;
-            font-weight: 400;
-            opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
-        }
-        .hero-subtitle strong { color: var(--text); font-weight: 600; }
-        .hero-desc {
-            max-width: 600px;
-            margin-top: 22px;
-            color: var(--muted);
-            font-size: 1em;
-            opacity: 0; animation: fadeUp 0.6s 0.55s forwards;
-        }
-        .hero-btns {
-            display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap;
-            opacity: 0; animation: fadeUp 0.6s 0.7s forwards;
-        }
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 28px; border-radius: 8px;
-            font-size: 0.95em; font-weight: 600;
-            text-decoration: none; cursor: pointer; border: none;
-            transition: all 0.25s;
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-        }
-        .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-        .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
-        .hero-stats {
-            display: flex; gap: 40px; margin-top: 50px; flex-wrap: wrap;
-            opacity: 0; animation: fadeUp 0.6s 0.85s forwards;
-        }
-        .stat { text-align: left; }
-        .stat-num { font-size: 2.2em; font-weight: 800; color: var(--accent2); line-height: 1; }
-        .stat-label { color: var(--muted); font-size: 0.85em; margin-top: 4px; }
-        .scroll-hint {
-            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-            color: var(--muted); font-size: 0.8em; display: flex;
-            flex-direction: column; align-items: center; gap: 6px;
-            opacity: 0; animation: fadeUp 0.6s 1.2s forwards;
-        }
-        .scroll-hint i { animation: bounce 1.5s infinite; }
-
-        /* ─── SECTION BASE ──────────────────────────── */
-        section {
-            position: relative; z-index: 1;
-            padding: 100px 60px;
-        }
-        .section-inner { max-width: 1100px; margin: 0 auto; }
-        .section-label {
-            font-family: 'Fira Code', monospace;
-            color: var(--green); font-size: 0.85em;
-            letter-spacing: 2px; text-transform: uppercase;
-            margin-bottom: 10px; display: block;
-        }
-        .section-title {
-            font-size: clamp(1.8em, 4vw, 2.6em);
-            font-weight: 800; letter-spacing: -1px;
-            margin-bottom: 50px;
-        }
-        .section-title span { color: var(--accent2); }
-        .reveal {
-            opacity: 0; transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal.visible { opacity: 1; transform: none; }
-
-        /* ─── ABOUT ─────────────────────────────────── */
-        #about { background: var(--bg2); }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        .about-text p {
-            color: var(--muted); line-height: 1.9;
-            margin-bottom: 18px; font-size: 1.02em;
-        }
-        .about-text p strong { color: var(--text); }
-        .about-highlights {
-            display: flex; flex-direction: column; gap: 16px;
-            margin-top: 30px;
-        }
-        .highlight-item {
-            display: flex; align-items: center; gap: 14px;
-            padding: 14px 18px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-        .highlight-item i { color: var(--accent2); font-size: 1.1em; width: 20px; text-align: center; }
-        .highlight-item span { color: var(--muted); font-size: 0.95em; }
-        .highlight-item span strong { color: var(--text); }
-        .about-visual {
-            display: flex; flex-direction: column; gap: 16px;
-        }
-        .tech-stack-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
-        }
-        .tech-stack-card h4 {
-            color: var(--accent2); font-size: 0.8em;
-            letter-spacing: 2px; text-transform: uppercase;
-            margin-bottom: 14px; font-family: 'Fira Code', monospace;
-        }
-        .tech-tags {
-            display: flex; flex-wrap: wrap; gap: 8px;
-        }
-        .tag {
-            background: rgba(74, 158, 255, 0.12);
-            border: 1px solid rgba(74, 158, 255, 0.25);
-            color: var(--accent2);
-            padding: 5px 12px; border-radius: 20px;
-            font-size: 0.82em; font-family: 'Fira Code', monospace;
-        }
-        .tag.green {
-            background: rgba(34, 211, 165, 0.1);
-            border-color: rgba(34, 211, 165, 0.25);
-            color: var(--green);
-        }
-        .tag.gray {
-            background: rgba(136, 136, 170, 0.1);
-            border-color: rgba(136, 136, 170, 0.2);
-            color: var(--muted);
-        }
-
-        /* ─── SKILLS ────────────────────────────────── */
-        #skills { background: var(--bg); }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .skill-category {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            transition: border-color 0.3s, transform 0.3s;
-        }
-        .skill-category:hover {
-            border-color: rgba(74, 158, 255, 0.4);
-            transform: translateY(-4px);
-        }
-        .skill-category-icon {
-            width: 44px; height: 44px;
-            background: rgba(74, 158, 255, 0.12);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 16px;
-        }
-        .skill-category-icon i { color: var(--accent2); font-size: 1.2em; }
-        .skill-category h3 {
-            font-size: 1em; font-weight: 600;
-            margin-bottom: 18px; color: var(--text);
-        }
-        .skill-bars { display: flex; flex-direction: column; gap: 12px; }
-        .skill-bar-item {}
-        .skill-bar-top {
-            display: flex; justify-content: space-between;
-            margin-bottom: 6px;
-        }
-        .skill-bar-top span { font-size: 0.85em; color: var(--muted); }
-        .skill-bar-top strong { font-size: 0.82em; color: var(--accent2); font-family: 'Fira Code', monospace; }
-        .bar-track {
-            height: 5px; background: rgba(255,255,255,0.06);
-            border-radius: 3px; overflow: hidden;
-        }
-        .bar-fill {
-            height: 100%; border-radius: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--accent2));
-            width: 0; transition: width 1.2s ease;
-        }
-        .bar-fill.green {
-            background: linear-gradient(90deg, #22d3a5, #34d399);
-        }
-
-        /* ─── EXPERIENCE ────────────────────────────── */
-        #experience { background: var(--bg2); }
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute; left: 0; top: 8px; bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--accent), transparent);
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-            padding-left: 30px;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute; left: -35px; top: 8px;
-            width: 10px; height: 10px;
-            background: var(--accent2);
-            border-radius: 50%;
-            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
-        }
-        .timeline-date {
-            font-family: 'Fira Code', monospace;
-            color: var(--green); font-size: 0.82em;
-            margin-bottom: 6px; display: block;
-        }
-        .timeline-item h3 { font-size: 1.15em; font-weight: 700; margin-bottom: 4px; }
-        .timeline-item h4 { color: var(--accent2); font-size: 0.92em; font-weight: 500; margin-bottom: 12px; }
-        .timeline-item p { color: var(--muted); font-size: 0.95em; line-height: 1.8; }
-        .timeline-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-        .timeline-tags .tag { font-size: 0.78em; }
-
-        /* ─── PROJECTS ──────────────────────────────── */
-        #projects { background: var(--bg); }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-        .project-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            display: flex; flex-direction: column;
-            transition: border-color 0.3s, transform 0.3s;
-        }
-        .project-card:hover {
-            border-color: rgba(74, 158, 255, 0.45);
-            transform: translateY(-5px);
-        }
-        .project-card.featured {
-            border-color: rgba(74, 158, 255, 0.35);
-            background: linear-gradient(135deg, rgba(74, 158, 255, 0.05), var(--card));
-        }
-        .project-header {
-            display: flex; justify-content: space-between;
-            align-items: flex-start; margin-bottom: 16px;
-        }
-        .project-icon {
-            width: 42px; height: 42px;
-            background: rgba(74, 158, 255, 0.12);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .project-icon i { color: var(--accent2); font-size: 1.15em; }
-        .project-links { display: flex; gap: 10px; }
-        .project-links a {
-            color: var(--muted); font-size: 1em;
-            transition: color 0.2s;
-        }
-        .project-links a:hover { color: var(--accent2); }
-        .project-card h3 { font-size: 1.1em; font-weight: 700; margin-bottom: 10px; }
-        .project-card p { color: var(--muted); font-size: 0.92em; line-height: 1.75; flex: 1; }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-        .project-tags .tag { font-size: 0.78em; }
-        .project-featured-label {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.72em; color: var(--green);
-            letter-spacing: 1px; text-transform: uppercase;
-            margin-bottom: 6px; display: block;
-        }
-
-        /* ─── CONTACT ───────────────────────────────── */
-        #contact { background: var(--bg2); }
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        .contact-left h3 {
-            font-size: 1.6em; font-weight: 700;
-            margin-bottom: 14px; line-height: 1.3;
-        }
-        .contact-left p { color: var(--muted); line-height: 1.85; margin-bottom: 30px; }
-        .contact-links { display: flex; flex-direction: column; gap: 14px; }
-        .contact-link {
-            display: flex; align-items: center; gap: 14px;
-            padding: 14px 18px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-decoration: none;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-        .contact-link:hover {
-            border-color: rgba(74, 158, 255, 0.4);
-            transform: translateX(4px);
-        }
-        .contact-link-icon {
-            width: 38px; height: 38px;
-            background: rgba(74, 158, 255, 0.12);
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-        .contact-link-icon i { color: var(--accent2); font-size: 1em; }
-        .contact-link-info { display: flex; flex-direction: column; }
-        .contact-link-info span:first-child { font-size: 0.78em; color: var(--muted); }
-        .contact-link-info span:last-child { font-size: 0.92em; color: var(--text); font-weight: 500; }
-        .contact-right {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 32px;
-        }
-        .contact-right h4 { font-size: 1.1em; font-weight: 700; margin-bottom: 22px; }
-        .form-group { margin-bottom: 18px; }
-        .form-group label {
-            display: block; font-size: 0.82em;
-            color: var(--muted); margin-bottom: 7px;
-            letter-spacing: 0.5px;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 14px;
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.93em;
-            outline: none;
-            transition: border-color 0.2s;
-            resize: none;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus { border-color: var(--accent); }
-        .form-group textarea { height: 110px; }
-        .form-submit {
-            width: 100%;
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 13px;
-            border-radius: 8px;
-            font-size: 0.95em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-            font-family: 'Inter', sans-serif;
-        }
-        .form-submit:hover { background: var(--accent2); transform: translateY(-1px); }
-
-        /* ─── FOOTER ────────────────────────────────── */
-        footer {
-            position: relative; z-index: 1;
-            background: var(--bg);
-            border-top: 1px solid var(--border);
-            padding: 30px 60px;
-            display: flex; align-items: center;
-            justify-content: space-between; flex-wrap: wrap; gap: 16px;
-        }
-        .footer-left {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.85em; color: var(--muted);
-        }
-        .footer-left span { color: var(--accent2); }
-        .footer-socials { display: flex; gap: 16px; }
-        .footer-socials a {
-            color: var(--muted); font-size: 1.1em;
-            transition: color 0.2s, transform 0.2s;
-        }
-        .footer-socials a:hover { color: var(--accent2); transform: translateY(-2px); }
-
-        /* ─── MOBILE NAV ────────────────────────────── */
-        .mobile-menu {
-            display: none;
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(10, 10, 15, 0.98);
-            z-index: 99;
-            flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 30px;
-        }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a {
-            color: var(--text); font-size: 1.3em;
-            font-weight: 600; text-decoration: none;
-            transition: color 0.2s;
-        }
-        .mobile-menu a:hover { color: var(--accent2); }
-        .mobile-close {
-            position: absolute; top: 20px; right: 24px;
-            background: none; border: none;
-            color: var(--muted); font-size: 1.5em;
-            cursor: pointer;
-        }
-
-        /* ─── ANIMATIONS ────────────────────────────── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50%       { transform: translateY(6px); }
-        }
-
-        /* ─── RESPONSIVE ────────────────────────────── */
-        @media (max-width: 900px) {
-            nav { padding: 16px 24px; }
-            nav.scrolled { padding: 12px 24px; }
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            section { padding: 80px 24px; }
-            #hero { padding: 100px 24px 60px; }
-            .hero-inner { flex-direction: column-reverse; gap: 36px; text-align: center; }
-            .hero-content { text-align: center; }
-            .hero-desc { margin-left: auto; margin-right: auto; }
-            .hero-btns { justify-content: center; }
-            .hero-stats { justify-content: center; }
-            .hero-avatar { width: 160px; height: 160px; }
-            .about-grid { grid-template-columns: 1fr; gap: 36px; }
-            .contact-wrapper { grid-template-columns: 1fr; gap: 36px; }
-            footer { padding: 24px; flex-direction: column; align-items: flex-start; }
-        }
-        @media (max-width: 600px) {
-            .hero-stats { gap: 24px; }
-            .stat-num { font-size: 1.8em; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr; }
-        }
-
-        /* ─── ACTIVE NAV ────────────────────────────── */
-        .nav-links a.active { color: var(--text); }
-        .nav-links a.active:not(.nav-cta) {
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 2px;
-        }
-
-        /* ─── TYPING CURSOR ─────────────────────────── */
-        .typing-cursor {
-            display: inline-block;
-            width: 2px; height: 1em;
-            background: var(--accent);
-            margin-left: 3px;
-            vertical-align: middle;
-            animation: blink 0.9s step-end infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0; }
-        }
-
-        /* ─── BACK TO TOP ───────────────────────────── */
-        #back-top {
-            position: fixed; bottom: 28px; right: 28px;
-            z-index: 200;
-            width: 42px; height: 42px;
-            background: var(--accent);
-            color: #fff;
-            border: none; border-radius: 10px;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1em;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.3s, transform 0.3s;
-            box-shadow: 0 4px 15px rgba(74,158,255,0.3);
-        }
-        #back-top.show { opacity: 1; pointer-events: all; }
-        #back-top:hover { transform: translateY(-3px); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisham Joha — Oprichter & DevOps Specialist · MnBaladna</title>
+<meta name="description" content="Hisham Joha is oprichter en DevOps specialist van MnBaladna (من بلدنا), het platform dat lokale Arabische en internationale winkels en restaurants in Nederland verbindt met hun klanten.">
+<meta name="author" content="Hisham Joha">
+<meta name="theme-color" content="#FF8400">
+<link rel="canonical" href="https://hisham-joha.github.io/">
+<link rel="alternate" hreflang="nl" href="https://hisham-joha.github.io/">
+<link rel="alternate" hreflang="en" href="https://hisham-joha.github.io/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://hisham-joha.github.io/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://hisham-joha.github.io/">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hisham Joha — Oprichter &amp; DevOps Specialist · MnBaladna">
+<meta property="og:description" content="Eén idee. Een heel platform. Het verhaal achter MnBaladna.">
+<meta property="og:url" content="https://hisham-joha.github.io/">
+<meta property="og:image" content="https://hisham-joha.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hisham-joha.github.io/assets/img/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hisham Joha", "alternateName": "هشام جحا", "url": "https://hisham-joha.github.io/", "image": "https://hisham-joha.github.io/assets/img/hisham.webp", "jobTitle": "Founder & DevOps Specialist", "email": "mailto:h.joha@mnbaladna.com", "knowsLanguage": ["ar", "nl", "en"], "alumniOf": {"@type": "EducationalOrganization", "name": "VISTA College"}, "worksFor": {"@type": "Organization", "name": "MnBaladna", "alternateName": "من بلدنا", "url": "https://mnbaladna.com", "logo": "https://hisham-joha.github.io/assets/img/mnbaladna-logo.webp", "foundingDate": "2021", "founder": {"@type": "Person", "name": "Hisham Joha"}, "sameAs": ["https://instagram.com/mnbaladna", "https://tiktok.com/@mnbaladna", "https://facebook.com/mnbaladna", "https://youtube.com/@mnbaladna", "https://linkedin.com/company/mnbaladna", "https://x.com/mnbaladna", "https://threads.net/@mnbaladna"]}, "sameAs": ["https://linkedin.com/in/hishamjoha", "https://github.com/hisham-joha"], "subjectOf": [{"@type": "VideoObject", "name": "Sterrenkracht afl. 19 — Hisham Joha", "url": "https://omroepalmere.nl/2026/11/video-sterrenkracht-afl-19-hisham-joha-arabisch/", "uploadDate": "2026-11-14", "publisher": {"@type": "Organization", "name": "Omroep Almere"}}, {"@type": "NewsArticle", "headline": "Platform MnBaladna bundelt Arabische horeca en winkels", "url": "https://www.foodclicks.nl/nieuws/platform-mnbaladna-bundelt-arabische-horeca-en-winkels/", "datePublished": "2026-11-03", "publisher": {"@type": "Organization", "name": "FoodClicks"}}]}</script>
+<style>
+:root{--o:#FF8400;--od:#E07400;--g:#90CA45;--ink:#1E2430;--mute:#4A5263;--cream:#FFF8F0;--peach:#FFD9B0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+html[lang=ar] body{font-family:Tajawal,Poppins,system-ui,sans-serif}
+a{color:var(--od);text-decoration:none}a:hover{color:#B85F00}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.o{color:var(--o)}.g{color:var(--g)}
+.bar1{height:10px;background:var(--o)}.bar2{height:4px;background:var(--g)}
+header.nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:26px;line-height:1}
+.brand img{width:21px;height:18px;display:block}
+nav ul{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav a{color:var(--ink)}nav a:hover{color:var(--o)}
+.lang{display:flex;gap:4px;background:#fff;border:1px solid #FBD9B4;border-radius:999px;padding:4px}
+.lang button{border:0;border-radius:999px;padding:8px 14px;background:transparent;color:var(--ink);font:700 13px Poppins,Tajawal,sans-serif;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--o);color:#fff}
+.kick{margin:0;font-size:14px;font-weight:800;letter-spacing:3px;color:var(--od)}
+html[lang=ar] .kick{letter-spacing:0}
+h2{margin:8px 0 40px;font-size:clamp(32px,6.5vw,46px);line-height:1.15;font-weight:900}
+section{padding:88px 0}.white{background:#fff}
+/* hero */
+.hero{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:36px;padding-bottom:96px}
+.herowrap{overflow:hidden}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.r1{inset-inline-end:-120px;top:-40px;width:720px;height:720px;border:1.5px solid var(--peach)}
+.r2{inset-inline-end:-10px;top:70px;width:500px;height:500px;border:1.5px solid #DDEFC4}
+.hl{position:relative;flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.cmd{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font:500 14px 'JetBrains Mono',monospace;direction:ltr}
+.cmd .u{color:var(--g)}.cmd .p{color:#9AA5B5}.cmd .r{color:var(--o)}
+html[lang=ar] .cmd .r{font-family:Tajawal,sans-serif;font-weight:700}
+h1{margin:0;font-size:clamp(52px,11vw,88px);line-height:1;font-weight:900;letter-spacing:-2px}
+html[lang=ar] h1{letter-spacing:0}
+.role{margin:0;font-size:clamp(20px,4.5vw,28px);font-weight:700;color:var(--od)}
+.dash{display:flex;gap:8px}.dash span{height:6px;border-radius:3px}.dash span:first-child{width:96px;background:var(--o)}.dash span:last-child{width:48px;background:var(--g)}
+.tag{margin:0;font-size:clamp(30px,6.5vw,44px);line-height:1.15;font-weight:800}
+.lead{margin:0;font-size:18px;line-height:1.65;color:var(--mute);max-width:600px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.btn{display:inline-block;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px}
+.btn.p{background:var(--o);color:#fff}.btn.p:hover{background:var(--od);color:#fff}
+.btn.s{border:2px solid var(--ink);color:var(--ink);padding:14px 26px}.btn.s:hover{background:var(--ink);color:#fff}
+.hr{position:relative;flex:0 1 430px;display:flex;justify-content:center}
+.photo{position:relative;width:min(410px,78vw);aspect-ratio:1}
+.photo .frame{position:absolute;inset:0;border:8px solid var(--peach);border-radius:50%;background:#fff;overflow:hidden}
+.photo .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .d1{position:absolute;top:44px;inset-inline-end:36px;width:26px;height:26px;border-radius:50%;background:var(--g)}
+.photo .d2{position:absolute;bottom:96px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;background:var(--o)}
+.badge{position:absolute;bottom:-10px;inset-inline-end:-8px;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 10px 30px rgba(30,36,48,.12);display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.3}
+.badge img{width:30px;height:26px}
+/* story */
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.scard{background:var(--cream);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.scard h3{margin:0;font-size:19px;font-weight:800}.scard p{margin:0;font-size:15px;line-height:1.6;color:var(--mute)}
+.scard.dark{background:var(--ink);color:#fff}.scard.dark p{color:#C9D0DB}
+.num{font-weight:800;font-size:34px}
+blockquote{margin:44px 0 0;padding:28px 36px;background:#FFF3E6;border-radius:24px;font-size:22px;line-height:1.5;font-weight:600}
+blockquote cite{display:block;margin-top:10px;font-size:15px;font-weight:700;font-style:normal;color:var(--od)}
+.tl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 0}
+.tl li{padding-top:22px;padding-inline-end:16px;border-top:4px solid var(--g)}
+.tl .dot{display:block;width:18px;height:18px;border-radius:50%;margin:-33px 0 18px}
+.dot.o{background:var(--o)}.dot.g{background:var(--g)}
+.ty{font-weight:800;color:var(--od)}.tt{font-weight:700;margin:4px 0}.tp{font-size:14px;color:var(--mute);line-height:1.5}
+/* numbers */
+.nums{background:var(--ink);color:#fff;padding:52px 0}
+.nums .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px 20px;text-align:center}
+.big{font-size:clamp(38px,7vw,52px);font-weight:900;direction:ltr;unicode-bidi:isolate}.lbl{font-weight:600;color:#C9D0DB}
+/* tree */
+.tree{display:flex;flex-direction:column;align-items:center}.tree h2{text-align:center;margin-bottom:44px}
+.root{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 26px 10px 10px}
+html[dir=rtl] .root{padding:10px 10px 10px 26px}
+.root img{width:56px;height:56px;border-radius:50%;background:#fff}
+.root b{display:block;font-size:18px}.root code{font:500 13px 'JetBrains Mono',monospace;color:var(--g)}
+.vl{width:4px;height:40px;background:var(--g)}
+.mnlogo{background:#fff;border:2px solid var(--peach);border-radius:24px;padding:16px 30px}.mnlogo img{width:250px;display:block}
+.hbar{width:68%;height:4px;background:var(--g);border-radius:2px}
+.branches{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.branch{display:flex;flex-direction:column;align-items:center}.stem{width:4px;height:32px;background:var(--g)}
+.tcard{width:100%;background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--o)}
+.tcard.g{border-top-color:var(--g);color:inherit}.tcard.o{color:inherit}
+.th{display:flex;align-items:center;gap:12px}.th img{width:52px;height:52px;border-radius:14px}.th h3{margin:0;font-size:21px;font-weight:800}
+.tcard ul{margin:0;padding-inline-start:18px;font-size:15px;line-height:1.75;color:var(--mute)}
+@media (max-width:960px){.hbar{display:none}}
+/* apps */
+.sub{margin:-28px 0 40px;font-size:18px;color:var(--mute)}
+.app{display:flex;flex-direction:column;background:var(--cream);border-radius:28px;overflow:hidden}
+.shot{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ab{padding:22px;display:flex;flex-direction:column;gap:14px}.ab p{margin:0;font-size:15px;color:var(--mute)}
+.ah{display:flex;align-items:center;gap:14px}.ah img{width:60px;height:60px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(30,36,48,.1)}
+.an{font-weight:800;font-size:18px;line-height:1.25}.as{font-size:14px;font-weight:600;color:var(--od)}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.stores a{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;min-height:44px}
+.stores a:hover{background:#000;color:#fff}
+.ic{width:18px;height:18px;fill:currentColor;flex:none}
+.svcs{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.svc{background:var(--cream);border-radius:16px;padding:14px;font-weight:700;font-size:14px}
+.st{display:block;font-size:12px}.st.live{color:#4D7A1C}.st.test{color:#B85F00}
+/* press */
+.press{display:flex;flex-direction:column;gap:12px;border-radius:24px;padding:28px;background:#fff;color:var(--ink)}
+.press.dark{background:var(--ink);color:#fff}.press.soon{background:transparent;border:2px dashed var(--peach)}
+.pm{font-size:13px;font-weight:800;color:var(--od)}.press.dark .pm{color:#FFB766}.press.soon .pm,.press.soon .pc{color:#6B7280}
+.pt{font-size:21px;font-weight:800;line-height:1.35}.pc{font-weight:700;color:var(--od)}.press.dark .pc{color:var(--g)}
+/* footer */
+footer{padding-top:80px;background:#FFF9F2}
+.fgrid{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:space-between}
+.fcol{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.fcol h2{margin:0}.fcol p{margin:0;font-size:18px;color:var(--mute)}
+.mail{align-self:flex-start;max-width:100%;background:var(--o);color:#fff;font-weight:700;font-size:clamp(15px,4vw,18px);padding:16px 26px;border-radius:999px;overflow-wrap:anywhere}
+.mail:hover{background:var(--od);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700}
+.ft{font-weight:800;font-size:15px;margin-bottom:12px}
+.socs{display:flex;flex-wrap:wrap;gap:10px}
+.soc{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:#fff;transition:transform .15s}
+.soc:hover{transform:translateY(-2px);color:#fff}.soc .ic{width:20px;height:20px}
+.soc.dk{background:var(--ink)}.soc.or{background:var(--o)}
+.copy{margin:56px 0 8px;text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+.sky{display:block;width:100%;height:clamp(96px,10vw,150px);object-fit:cover;object-position:left bottom}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.soc{transition:none}}
+</style>
 </head>
 <body>
-
-<!-- BG CANVAS -->
-<canvas id="bg-canvas"></canvas>
-
-<!-- NAVBAR -->
-<nav id="navbar">
-    <div class="nav-logo">&lt;<span>HJ</span> /&gt;</div>
-    <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-    </ul>
-    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-        <span></span><span></span><span></span>
-    </div>
-</nav>
-
-<!-- BACK TO TOP -->
-<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
-    <a href="#about" onclick="toggleMenu()">About</a>
-    <a href="#skills" onclick="toggleMenu()">Skills</a>
-    <a href="#experience" onclick="toggleMenu()">Experience</a>
-    <a href="#projects" onclick="toggleMenu()">Projects</a>
-    <a href="#contact" onclick="toggleMenu()">Contact</a>
+<div class="bar1"></div><div class="bar2"></div>
+<header class="wrap nav">
+<a class="brand" href="#top"><img src="assets/img/mnbaladna-mark.png" alt="" width="21" height="18"><span data-i18n="name">Hisham Joha</span></a>
+<nav aria-label="Menu"><ul>
+<li><a href="#verhaal"><span data-i18n="nav.story">Verhaal</span></a></li><li><a href="#stamboom"><span data-i18n="nav.tree">Stamboom</span></a></li><li><a href="#apps"><span data-i18n="nav.apps">Apps</span></a></li><li><a href="#pers"><span data-i18n="nav.press">Pers</span></a></li><li><a href="#contact"><span data-i18n="nav.contact">Contact</span></a></li>
+</ul></nav>
+<div class="lang" role="group" aria-label="Taal / Language / اللغة">
+<button type="button" data-lang="nl" aria-pressed="true">NL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
 </div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-    <div class="hero-inner">
-        <!-- Text content -->
-        <div class="hero-content">
-            <span class="hero-tag">// Hello, World! — Welcome to my portfolio</span>
-            <h1>I'm <span class="name">Hisham Joha</span>,<br><span id="typing-role"></span><span class="typing-cursor"></span></h1>
-            <p class="hero-subtitle">
-                Building <strong>scalable web platforms</strong> with Laravel, Node.js &amp; modern real-time systems.
-            </p>
-            <p class="hero-desc">
-                Passionate about performance, security, and clean architecture. I turn complex requirements into robust,
-                production-ready applications — from API design to server deployment.
-            </p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View My Work</a>
-                <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Get in Touch</a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat-num">5+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num">20+</div>
-                    <div class="stat-label">Projects Delivered</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num">10+</div>
-                    <div class="stat-label">Technologies</div>
-                </div>
-            </div>
-        </div>
-        <!-- Profile photo from GitHub -->
-        <div class="hero-photo-wrap">
-            <img
-                src="https://github.com/hisham-joha.png"
-                alt="Hisham Joha"
-                class="hero-avatar"
-                loading="eager"
-            >
-            <span class="hero-avatar-label">
-                <i class="fab fa-github"></i> hisham-joha
-            </span>
-        </div>
-    </div>
-    <div class="scroll-hint">
-        <span>scroll</span>
-        <i class="fas fa-chevron-down"></i>
-    </div>
-</section>
+<main>
+<div class="herowrap"><section id="top" class="wrap hero">
+<div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+<div class="hl">
+<div class="cmd"><span class="u">root@mnbaladna</span><span class="p">:~$</span> whoami <span data-i18n="hero.cmd" class="r">→ de oprichter</span></div>
+<h1 data-i18n="name">Hisham Joha</h1>
+<p data-i18n="hero.role" class="role">Oprichter & DevOps Specialist · MnBaladna</p>
+<div class="dash" aria-hidden="true"><span></span><span></span></div>
+<p data-i18n="hero.h" class="tag">Eén idee. Een heel <span class="o">platform.</span></p>
+<p data-i18n="hero.p" class="lead">Ik wilde één webwinkel bouwen en liep tegen alles aan wat kleine winkels ook tegenkomen. Daarom bouwde ik MnBaladna: winkels, apps, betalen en bezorgen in één systeem, van de eerste regel code tot de lancering.</p>
+<div class="btns"><a class="btn p" href="https://mnbaladna.com" target="_blank" rel="noopener"><span data-i18n="hero.cta1">Bekijk MnBaladna</span></a><a class="btn s" href="#verhaal"><span data-i18n="hero.cta2">Lees mijn verhaal</span></a></div>
+</div>
+<div class="hr"><div class="photo">
+<div class="frame"><img src="assets/img/hisham.webp" alt="Hisham Joha" width="520" height="520"></div>
+<span class="d1" aria-hidden="true"></span><span class="d2" aria-hidden="true"></span>
+<div class="badge"><img src="assets/img/mnbaladna-mark.png" alt="" width="30" height="26"><span data-i18n="hero.badge">Oprichter van<br><span class="o">MnBaladna</span></span></div>
+</div></div>
+</section></div>
 
-<!-- ABOUT -->
-<section id="about">
-    <div class="section-inner">
-        <span class="section-label reveal">01 / About</span>
-        <h2 class="section-title reveal">Who I <span>Am</span></h2>
-        <div class="about-grid">
-            <div class="about-text reveal">
-                <p>I'm <strong>Hisham Joha</strong>, a full-stack web developer with a deep passion for building high-performance, secure, and maintainable web applications. My journey spans backend architecture, real-time systems, and production server management.</p>
-                <p>I specialize in <strong>Laravel</strong> and <strong>Node.js</strong> ecosystems, crafting everything from REST APIs and WebSocket-powered live features to custom CMS platforms and mobile-app backends. I take pride in writing clean, scalable code that solves real business problems.</p>
-                <p>Beyond coding, I handle <strong>server deployment</strong> on Linux environments, configure secure mail servers, and manage full-stack infrastructure to ensure apps run reliably in production.</p>
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Based in <strong>Heerlen, Netherlands</strong> — Available Worldwide (Remote)</span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fas fa-envelope"></i>
-                        <span><strong>h.joha@hotmail.com</strong></span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fas fa-language"></i>
-                        <span>Arabic <strong>(Native)</strong> · English <strong>(Professional)</strong></span>
-                    </div>
-                </div>
-            </div>
-            <div class="about-visual reveal">
-                <div class="tech-stack-card">
-                    <h4>// Backend</h4>
-                    <div class="tech-tags">
-                        <span class="tag">Laravel</span>
-                        <span class="tag">PHP</span>
-                        <span class="tag">Node.js</span>
-                        <span class="tag">Express.js</span>
-                        <span class="tag">REST API</span>
-                        <span class="tag">WebSocket</span>
-                    </div>
-                </div>
-                <div class="tech-stack-card">
-                    <h4>// Frontend & Mobile</h4>
-                    <div class="tech-tags">
-                        <span class="tag green">JavaScript (ES6+)</span>
-                        <span class="tag green">HTML5</span>
-                        <span class="tag green">CSS3</span>
-                        <span class="tag green">Alpine.js</span>
-                        <span class="tag green">Livewire</span>
-                        <span class="tag green">Blade</span>
-                        <span class="tag green">Flutter</span>
-                    </div>
-                </div>
-                <div class="tech-stack-card">
-                    <h4>// Infrastructure & Tools</h4>
-                    <div class="tech-tags">
-                        <span class="tag gray">Linux</span>
-                        <span class="tag gray">Nginx</span>
-                        <span class="tag gray">MySQL</span>
-                        <span class="tag gray">Redis</span>
-                        <span class="tag gray">Git</span>
-                        <span class="tag gray">Docker</span>
-                        <span class="tag gray">cPanel</span>
-                        <span class="tag gray">Mail Server</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<section id="verhaal" class="white"><div class="wrap">
+<p data-i18n="story.k" class="kick">MIJN VERHAAL</p><h2 data-i18n="story.h">Van één webwinkel naar een platform voor iedereen</h2>
+<div class="grid g4"><article class="scard"><span class="num o">01</span><h3 data-i18n="s1.t">Het idee</h3><p data-i18n="s1.p">Een webwinkel voor levensmiddelen, met bezorging nog dezelfde dag. Al snel bleek de website het makkelijkste deel.</p></article><article class="scard"><span class="num g">02</span><h3 data-i18n="s2.t">De vraag</h3><p data-i18n="s2.p">Als het mij al zoveel moeite kost, hoe moet een kleine winkel dat dan doen? Heeft elke winkelier een eigen softwarebedrijf nodig?</p></article><article class="scard"><span class="num o">03</span><h3 data-i18n="s3.t">Vier jaar bouwen</h3><p data-i18n="s3.p">Leren en bouwen tegelijk. Toen studenten vroegen of ze mijn project als afstudeerproject mochten gebruiken, wist ik: dit is het waard.</p></article><article class="scard dark"><span class="num g">04</span><h3 data-i18n="s4.t">MnBaladna</h3><p data-i18n="s4.p">«من بلدنا», “uit ons land”: vertrouwde producten van winkels om de hoek, voor iedereen in Nederland.</p></article></div>
+<blockquote><span data-i18n="quote">“Een compleet technisch systeem mag niet zo ingewikkeld of duur zijn dat kleine winkels de stap naar e-commerce niet zetten.”</span><cite data-i18n="name">Hisham Joha</cite></blockquote>
+<ol class="tl"><li><span class="dot o"></span><div class="ty"><bdi dir="ltr">2017</bdi></div><div data-i18n="t1.t" class="tt">MBO ICT</div><div data-i18n="t1.p" class="tp">Applicatieontwikkeling, VISTA College</div></li><li><span class="dot g"></span><div class="ty"><bdi dir="ltr">2018–2021</bdi></div><div data-i18n="t2.t" class="tt">Developer</div><div data-i18n="t2.p" class="tp">Laravel, API's en dashboards voor klanten</div></li><li><span class="dot o"></span><div class="ty"><bdi dir="ltr">2021</bdi></div><div data-i18n="t3.t" class="tt">Start MnBaladna</div><div data-i18n="t3.p" class="tp">Begin van de ontwikkeling van het platform</div></li><li><span class="dot g"></span><div class="ty"><span data-i18n="t4.y">Nov 2026</span></div><div data-i18n="t4.t" class="tt">Lancering</div><div data-i18n="t4.p" class="tp">KvK, App Store, tv en pers</div></li><li><span class="dot o"></span><div class="ty"><span data-i18n="t5.y">Nu</span></div><div data-i18n="t5.t" class="tt">Oprichter & DevOps</div><div data-i18n="t5.p" class="tp">De eerste winkels aansluiten</div></li></ol>
+</div></section>
 
-<!-- SKILLS -->
-<section id="skills">
-    <div class="section-inner">
-        <span class="section-label reveal">02 / Skills</span>
-        <h2 class="section-title reveal">Technical <span>Expertise</span></h2>
-        <div class="skills-grid">
+<div class="nums"><div class="wrap grid"><div><div class="big o">500+</div><div data-i18n="n1" class="lbl">steden en dorpen</div></div><div><div class="big g">4</div><div data-i18n="n2" class="lbl">talen · AR NL EN DE</div></div><div><div class="big o">6</div><div data-i18n="n3" class="lbl">diensten · 4 live</div></div><div><div class="big g">3+1</div><div data-i18n="n4" class="lbl">apps + webapp</div></div><div><div class="big o">2021</div><div data-i18n="n5" class="lbl">begonnen met bouwen</div></div></div></div>
 
-            <div class="skill-category reveal">
-                <div class="skill-category-icon"><i class="fas fa-server"></i></div>
-                <h3>Backend Development</h3>
-                <div class="skill-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Laravel / PHP</span><strong>95%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Node.js / Express</span><strong>80%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>REST API Design</span><strong>92%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>WebSocket / Real-time</span><strong>85%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
-                    </div>
-                </div>
-            </div>
+<section id="stamboom"><div class="wrap tree">
+<p data-i18n="tree.k" class="kick">DE STAMBOOM</p><h2 data-i18n="tree.h">Eén root. Alles wat eruit groeide.</h2>
+<div class="root"><img src="assets/img/hisham.webp" alt="" width="56" height="56"><div><b data-i18n="name">Hisham Joha</b><code>uid=0(root)</code></div></div>
+<span class="vl"></span>
+<div class="mnlogo"><img src="assets/img/mnbaladna-logo.webp" alt="MnBaladna" width="600" height="165"></div>
+<span class="vl"></span><span class="hbar"></span>
+<div class="branches"><div class="branch"><span class="stem"></span><div class="tcard o"><div class="th"><img src="assets/img/app-customer.webp" alt="" width="52" height="52"><h3 data-i18n="c1.t">Voor klanten</h3></div><ul data-i18n="c1.l"><li>Klantenapp voor Android &amp; iPhone</li><li>Webapp: web.mnbaladna.com</li><li>Boodschappen, eten, shop &amp; apotheek</li><li>Nu bestellen of later plannen</li><li>Helpcentrum in 4 talen</li></ul></div></div><div class="branch"><span class="stem"></span><div class="tcard g"><div class="th"><img src="assets/img/app-store.webp" alt="" width="52" height="52"><h3 data-i18n="c2.t">Voor winkeliers</h3></div><ul data-i18n="c2.l"><li>Store-app voor bestellingen &amp; voorraad</li><li>Beheerpaneel met kassa (POS)</li><li>Eigen website per winkel</li><li>Coupons, banners &amp; reels</li><li>Rapporten over omzet &amp; btw</li></ul></div></div><div class="branch"><span class="stem"></span><div class="tcard o"><div class="th"><img src="assets/img/app-delivery.webp" alt="" width="52" height="52"><h3 data-i18n="c3.t">Voor bezorgers</h3></div><ul data-i18n="c3.l"><li>Bezorgapp voor ritten</li><li>Tot 3 bestellingen tegelijk</li><li>Inkomsten &amp; fooien in de app</li><li>Fiets, e-bike, motor of auto</li><li>Freelance of in loondienst</li></ul></div></div></div>
+</div></section>
 
-            <div class="skill-category reveal">
-                <div class="skill-category-icon"><i class="fas fa-palette"></i></div>
-                <h3>Frontend Development</h3>
-                <div class="skill-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>HTML5 / CSS3</span><strong>90%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="90"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>JavaScript (ES6+)</span><strong>82%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="82"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Flutter</span><strong>72%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="72"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Livewire / Alpine.js</span><strong>85%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="85"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Responsive Design</span><strong>88%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="88"></div></div>
-                    </div>
-                </div>
-            </div>
+<section id="apps" class="white"><div class="wrap">
+<p data-i18n="apps.k" class="kick">DE APPS</p><h2 data-i18n="apps.h">Drie apps, één systeem</h2><p data-i18n="apps.p" class="sub">Op Google Play en de App Store, plus de webapp op web.mnbaladna.com.</p>
+<div class="grid g3"><article class="app"><img class="shot" src="assets/img/ss-customer.webp" alt="MnBaladna" loading="lazy" width="700" height="700">
+<div class="ab"><div class="ah"><img src="assets/img/app-customer.webp" alt="" width="60" height="60"><div><div class="an">MnBaladna</div><div class="as">Shop Easy &amp; Fast</div></div></div><p data-i18n="a1.p">Voor klanten: winkelen, bestellen en volgen</p>
+<div class="stores"><a href="https://play.google.com/store/apps/details?id=com.mnbaladna.user" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a><a href="https://apps.apple.com/app/id6836602064" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div></div></article><article class="app"><img class="shot" src="assets/img/ss-store.webp" alt="MnBaladna Store" loading="lazy" width="700" height="700">
+<div class="ab"><div class="ah"><img src="assets/img/app-store.webp" alt="" width="60" height="60"><div><div class="an">MnBaladna Store</div><div class="as">Stock &amp; Order</div></div></div><p data-i18n="a2.p">Voor winkeliers: bestellingen, voorraad, wallet</p>
+<div class="stores"><a href="https://play.google.com/store/apps/details?id=com.mnbaladna.store_app" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a><a href="https://apps.apple.com/app/id6836602313" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div></div></article><article class="app"><img class="shot" src="assets/img/ss-delivery.webp" alt="MnBaladna Delivery" loading="lazy" width="700" height="700">
+<div class="ab"><div class="ah"><img src="assets/img/app-delivery.webp" alt="" width="60" height="60"><div><div class="an">MnBaladna Delivery</div><div class="as">Earn Daily</div></div></div><p data-i18n="a3.p">Voor bezorgers: ritten en dagelijkse inkomsten</p>
+<div class="stores"><a href="https://play.google.com/store/apps/details?id=com.mnbaladna.delivery_app" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a><a href="https://apps.apple.com/app/id6836602222" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div></div></article></div>
+<div class="svcs"><div class="svc"><span data-i18n="v1">Boodschappen</span><span data-i18n="live" class="st live">● Live</span></div><div class="svc"><span data-i18n="v2">Restaurants</span><span data-i18n="live" class="st live">● Live</span></div><div class="svc"><span data-i18n="v3">Retail</span><span data-i18n="live" class="st live">● Live</span></div><div class="svc"><span data-i18n="v4">Apotheek</span><span data-i18n="live" class="st live">● Live</span></div><div class="svc"><span data-i18n="v5">Pakketten</span><span data-i18n="test" class="st test">● In test</span></div><div class="svc"><span data-i18n="v6">Autoverhuur</span><span data-i18n="test" class="st test">● In test</span></div></div>
+</div></section>
 
-            <div class="skill-category reveal">
-                <div class="skill-category-icon"><i class="fas fa-database"></i></div>
-                <h3>Databases & Storage</h3>
-                <div class="skill-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>MySQL / MariaDB</span><strong>90%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Redis</span><strong>75%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Query Optimization</span><strong>80%</strong></div>
-                        <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
-                    </div>
-                </div>
-            </div>
+<section id="pers"><div class="wrap">
+<p data-i18n="press.k" class="kick">IN DE PERS</p><h2 data-i18n="press.h">Wat anderen schrijven</h2>
+<div class="grid g3">
+<a class="press dark" href="https://omroepalmere.nl/2026/11/video-sterrenkracht-afl-19-hisham-joha-arabisch/" target="_blank" rel="noopener"><span data-i18n="p1.m" class="pm">TV · OMROEP ALMERE · 14 NOV 2026</span><span data-i18n="p1.t" class="pt">Sterrenkracht afl. 19 — interview met Hisham Joha</span><span data-i18n="p1.c" class="pc">▶ Bekijk video</span></a>
+<a class="press" href="https://www.foodclicks.nl/nieuws/platform-mnbaladna-bundelt-arabische-horeca-en-winkels/" target="_blank" rel="noopener"><span data-i18n="p2.m" class="pm">FOODCLICKS · 3 NOV 2026</span><span class="pt" lang="nl">Platform MnBaladna bundelt Arabische horeca en winkels</span><span data-i18n="p2.c" class="pc">Lees artikel →</span></a>
+<div class="press soon"><span data-i18n="p3.m" class="pm">TWINKLE · 22 DEC 2026</span><span class="pt" lang="nl">Nieuw in de Markt — MnBaladna</span><span data-i18n="p3.c" class="pc">Binnenkort in print</span></div>
+</div>
+</div></section>
+</main>
 
-            <div class="skill-category reveal">
-                <div class="skill-category-icon"><i class="fas fa-cloud"></i></div>
-                <h3>DevOps & Infrastructure</h3>
-                <div class="skill-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Linux Server Admin</span><strong>85%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="85"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Nginx / Apache</span><strong>82%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="82"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Docker</span><strong>70%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="70"></div></div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-top"><span>Mail Server Config</span><strong>78%</strong></div>
-                        <div class="bar-track"><div class="bar-fill green" data-width="78"></div></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-    <div class="section-inner">
-        <span class="section-label reveal">03 / Experience</span>
-        <h2 class="section-title reveal">Work <span>History</span></h2>
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <span class="timeline-date">Apr 2019 — Present</span>
-                <h3>Founder / Manager</h3>
-                <h4>MnBaladna — Heerlen, Netherlands</h4>
-                <p>Founded and built MnBaladna.com — a full-featured eCommerce and marketplace platform — from the ground up. Handled everything from database design and API development to server configuration and live deployment. Built a custom CMS, integrated WebSocket-based live notifications, and developed mobile app API endpoints.</p>
-                <div class="timeline-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">WebSocket</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag green">Linux</span>
-                    <span class="tag green">Nginx</span>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <span class="timeline-date">2019 — 2021</span>
-                <h3>Full-Stack Web Developer</h3>
-                <h4>Freelance Projects</h4>
-                <p>Delivered multiple client projects including business websites, custom admin dashboards, and API integrations. Specialized in Laravel-based systems with secure authentication, payment gateway integrations, and automated email workflows.</p>
-                <div class="timeline-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">PHP</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag green">MySQL</span>
-                    <span class="tag gray">cPanel</span>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <span class="timeline-date">2018 — 2019</span>
-                <h3>Junior Web Developer</h3>
-                <h4>Self-Taught — Early Projects</h4>
-                <p>Started with frontend development and progressively moved into backend systems. Built early projects including blog platforms, landing pages, and small CRUD applications while mastering PHP and MySQL fundamentals.</p>
-                <div class="timeline-tags">
-                    <span class="tag gray">HTML / CSS</span>
-                    <span class="tag gray">JavaScript</span>
-                    <span class="tag gray">PHP</span>
-                    <span class="tag gray">MySQL</span>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <span class="timeline-date">Class of 2017</span>
-                <h3>ICT / Application Development</h3>
-                <h4>VISTA College — Heerlen, Netherlands</h4>
-                <p>Completed MBO-level study in ICT and application development at VISTA College.</p>
-                <div class="timeline-tags">
-                    <span class="tag gray">Education</span>
-                    <span class="tag gray">MBO</span>
-                    <span class="tag gray">ICT</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-    <div class="section-inner">
-        <span class="section-label reveal">04 / Projects</span>
-        <h2 class="section-title reveal">Featured <span>Work</span></h2>
-        <div class="projects-grid">
-
-            <div class="project-card featured reveal">
-                <span class="project-featured-label">// Featured Project</span>
-                <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-store"></i></div>
-                    <div class="project-links">
-                        <a href="https://mnbaladna.com" target="_blank" rel="noopener noreferrer" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <h3>MnBaladna.com — eCommerce Platform</h3>
-                <p>A comprehensive Laravel-based eCommerce and marketplace system. Features include a multi-vendor marketplace, custom CMS, secure transactional mail, WebSocket live notifications, and a full REST API powering mobile applications.</p>
-                <div class="project-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">WebSocket</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag green">MySQL</span>
-                    <span class="tag green">Redis</span>
-                    <span class="tag gray">Linux</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-cogs"></i></div>
-                </div>
-                <h3>Custom CMS & Admin Dashboard</h3>
-                <p>A fully custom content management system built with Laravel and Livewire. Provides real-time UI updates, role-based access control, dynamic page builder, and media management — all without page reloads.</p>
-                <div class="project-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">Livewire</span>
-                    <span class="tag">Alpine.js</span>
-                    <span class="tag green">MySQL</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
-                    <div class="project-links">
-                        <a href="https://play.google.com/store/apps/details?id=com.mnbaladna.user" target="_blank" rel="noopener noreferrer" title="Customer App on Google Play"><i class="fab fa-google-play"></i></a>
-                        <a href="https://web.mnbaladna.com" target="_blank" rel="noopener noreferrer" title="Flutter Web App"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <h3>MnBaladna Mobile Apps — Flutter Ecosystem</h3>
-                <p>Designed and built the full REST API backend powering a suite of three Flutter Android applications on Google Play, plus a Flutter Web app. Each app targets a distinct user role within the MnBaladna platform:</p>
-                <ul style="margin: 10px 0 14px 18px; color: var(--muted); font-size: 0.92em; line-height: 2;">
-                    <li><strong style="color:var(--text)">MnBaladna</strong> — Customer shopping app · <a href="https://play.google.com/store/apps/details?id=com.mnbaladna.user" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-size:0.88em;">Google Play ↗</a></li>
-                    <li><strong style="color:var(--text)">MnBaladna Store</strong> — Seller store management · <a href="https://play.google.com/store/apps/details?id=com.mnbaladna.store_app" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-size:0.88em;">Google Play ↗</a></li>
-                    <li><strong style="color:var(--text)">MnBaladna Delivery</strong> — Rider / delivery agent · <a href="https://play.google.com/store/apps/details?id=com.mnbaladna.delivery_app" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-size:0.88em;">Google Play ↗</a></li>
-                    <li><strong style="color:var(--text)">MnBaladna Web</strong> — Flutter web client · <a href="https://web.mnbaladna.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-size:0.88em;">web.mnbaladna.com ↗</a></li>
-                </ul>
-                <div class="project-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">Flutter</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag">JWT</span>
-                    <span class="tag green">MySQL</span>
-                    <span class="tag gray">Firebase</span>
-                    <span class="tag gray">Android</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-life-ring"></i></div>
-                    <div class="project-links">
-                        <a href="https://help.mnbaladna.com" target="_blank" rel="noopener noreferrer" title="Live Site"><i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                <h3>MnBaladna Help Center — AI-Powered Support Portal</h3>
-                <p>A dedicated help center platform for the MnBaladna ecosystem. Features an AI assistant backed by a structured knowledge base, categorised articles for customers, sellers, and riders, an integrated FAQ system, support ticket creation, and a blog — all designed to reduce support overhead and empower users with self-service.</p>
-                <div class="project-tags">
-                    <span class="tag">Laravel</span>
-                    <span class="tag">AI Assistant</span>
-                    <span class="tag">Knowledge Base</span>
-                    <span class="tag green">MySQL</span>
-                    <span class="tag gray">REST API</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-envelope-open-text"></i></div>
-                </div>
-                <h3>Mail Server Setup & Management</h3>
-                <p>Configured and managed production mail servers on Linux (Postfix/Dovecot). Implemented SPF, DKIM, and DMARC records to ensure reliable email delivery and protect against spoofing.</p>
-                <div class="project-tags">
-                    <span class="tag gray">Linux</span>
-                    <span class="tag gray">Postfix</span>
-                    <span class="tag gray">Dovecot</span>
-                    <span class="tag gray">DKIM / SPF</span>
-                    <span class="tag gray">Nginx</span>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-    <div class="section-inner">
-        <span class="section-label reveal">05 / Contact</span>
-        <h2 class="section-title reveal">Let's <span>Work Together</span></h2>
-        <div class="contact-wrapper">
-            <div class="contact-left reveal">
-                <h3>Have a project in mind? Let's build something great.</h3>
-                <p>I'm open to freelance projects, full-time opportunities, and interesting collaborations. Whether you need a full platform built from scratch or want to improve an existing system, feel free to reach out.</p>
-                <div class="contact-links">
-                    <a href="mailto:h.joha@hotmail.com" class="contact-link">
-                        <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-link-info">
-                            <span>Email</span>
-                            <span>h.joha@hotmail.com</span>
-                        </div>
-                    </a>
-                    <a href="https://github.com/hisham-joha" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <div class="contact-link-icon"><i class="fab fa-github"></i></div>
-                        <div class="contact-link-info">
-                            <span>GitHub</span>
-                            <span>github.com/hisham-joha</span>
-                        </div>
-                    </a>
-                    <a href="https://facebook.com/heshamjoha" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <div class="contact-link-icon"><i class="fab fa-facebook"></i></div>
-                        <div class="contact-link-info">
-                            <span>Facebook</span>
-                            <span>facebook.com/heshamjoha</span>
-                        </div>
-                    </a>
-                    <a href="https://instagram.com/hishamjoha" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <div class="contact-link-icon"><i class="fab fa-instagram"></i></div>
-                        <div class="contact-link-info">
-                            <span>Instagram</span>
-                            <span>@hishamjoha</span>
-                        </div>
-                    </a>
-                    <a href="https://linkedin.com/in/hishamjoha" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <div class="contact-link-icon"><i class="fab fa-linkedin"></i></div>
-                        <div class="contact-link-info">
-                            <span>LinkedIn</span>
-                            <span>linkedin.com/in/hishamjoha</span>
-                        </div>
-                    </a>
-                    <a href="https://tiktok.com/@hishamjoha" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <div class="contact-link-icon"><i class="fab fa-tiktok"></i></div>
-                        <div class="contact-link-info">
-                            <span>TikTok</span>
-                            <span>@hishamjoha</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <div class="contact-right reveal">
-                <h4>Send a Message</h4>
-                <form onsubmit="handleForm(event)">
-                    <div class="form-group">
-                        <label for="form-name">Your Name</label>
-                        <input id="form-name" name="name" type="text" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="form-email">Email Address</label>
-                        <input id="form-email" name="email" type="email" placeholder="john@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="form-message">Message</label>
-                        <textarea id="form-message" name="message" placeholder="Tell me about your project..." required></textarea>
-                    </div>
-                    <button type="submit" class="form-submit">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <div class="footer-left">
-        &lt;<span>HishamJoha</span> /&gt; &nbsp;·&nbsp; © <span id="year"></span> All Rights Reserved.
-    </div>
-    <div class="footer-socials">
-        <a href="mailto:h.joha@hotmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://github.com/hisham-joha" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://facebook.com/heshamjoha" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook"></i></a>
-        <a href="https://instagram.com/hishamjoha" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://linkedin.com/in/hishamjoha" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://tiktok.com/@hishamjoha" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fab fa-tiktok"></i></a>
-    </div>
+<footer id="contact">
+<div class="wrap fgrid">
+<div class="fcol">
+<h2 data-i18n="ct.h">Laten we praten.</h2><p data-i18n="ct.p">Pers, partners of je winkel op MnBaladna.</p>
+<a class="mail" href="mailto:h.joha@mnbaladna.com">h.joha@mnbaladna.com</a>
+<div class="links"><a href="https://mnbaladna.com" target="_blank" rel="noopener">mnbaladna.com</a><a href="https://help.mnbaladna.com" target="_blank" rel="noopener"><span data-i18n="ct.help">Helpcentrum</span></a><a href="https://web.mnbaladna.com" target="_blank" rel="noopener"><span data-i18n="ct.web">Webapp</span></a></div>
+</div>
+<div class="fcol">
+<div><div data-i18n="f.me" class="ft">Volg Hisham</div><div class="socs"><a class="soc dk" href="https://linkedin.com/in/hishamjoha" target="_blank" rel="noopener" aria-label="Hisham Joha — LinkedIn"><svg class="ic" aria-hidden="true" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a><a class="soc dk" href="https://github.com/hisham-joha" target="_blank" rel="noopener" aria-label="Hisham Joha — GitHub"><svg class="ic" aria-hidden="true" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a></div></div>
+<div><div data-i18n="f.mn" class="ft">Volg MnBaladna · @mnbaladna</div><div class="socs"><a class="soc or" href="https://instagram.com/mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — Instagram"><svg class="ic" aria-hidden="true" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a class="soc or" href="https://tiktok.com/@mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — TikTok"><svg class="ic" aria-hidden="true" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a><a class="soc or" href="https://facebook.com/mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — Facebook"><svg class="ic" aria-hidden="true" viewBox="0 0 512 512"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg></a><a class="soc or" href="https://youtube.com/@mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — YouTube"><svg class="ic" aria-hidden="true" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a><a class="soc or" href="https://linkedin.com/company/mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — LinkedIn"><svg class="ic" aria-hidden="true" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a><a class="soc or" href="https://x.com/mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — X"><svg class="ic" aria-hidden="true" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a><a class="soc or" href="https://threads.net/@mnbaladna" target="_blank" rel="noopener" aria-label="MnBaladna — Threads"><svg class="ic" aria-hidden="true" viewBox="0 0 448 512"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></a></div></div>
+</div>
+</div>
+<p class="copy">© <span id="yr">2026</span> <span data-i18n="name">Hisham Joha</span> · <span data-i18n="copy">Oprichter van MnBaladna</span></p>
+<img class="sky" src="assets/img/skyline.webp" alt="" aria-hidden="true" width="2160" height="216">
 </footer>
 
 <script>
-    // ─── YEAR ───────────────────────────────────────
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ─── NAVBAR SCROLL ──────────────────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
-    // ─── MOBILE MENU ────────────────────────────────
-    function toggleMenu() {
-        document.getElementById('mobileMenu').classList.toggle('open');
-    }
-
-    // ─── REVEAL ON SCROLL ───────────────────────────
-    const reveals = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => entry.target.classList.add('visible'), i * 80);
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => revealObserver.observe(el));
-
-    // ─── SKILL BARS ─────────────────────────────────
-    const barObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.querySelectorAll('.bar-fill').forEach(bar => {
-                    bar.style.width = bar.dataset.width + '%';
-                });
-                barObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.skill-category').forEach(el => barObserver.observe(el));
-
-    // ─── CANVAS PARTICLE WEB ────────────────────────
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    const particles = Array.from({ length: 60 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.5 + 0.5,
-    }));
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(74,158,255,0.8)';
-            ctx.fill();
-        });
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const d = Math.sqrt(dx * dx + dy * dy);
-                if (d < 120) {
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(74,158,255,${(1 - d / 120) * 0.5})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-                }
-            }
-        }
-        requestAnimationFrame(draw);
-    }
-    draw();
-
-    // ─── CONTACT FORM (mailto fallback) ─────────────
-    function handleForm(e) {
-        e.preventDefault();
-        const name  = e.target.elements['name'].value;
-        const email = e.target.elements['email'].value;
-        const msg   = e.target.elements['message'].value;
-        window.location.href = `mailto:h.joha@hotmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + ' <' + email + '>')}`;
-    }
-
-    // ─── ACTIVE NAV ON SCROLL ───────────────────────
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navLinks.forEach(a => a.classList.remove('active'));
-                const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-                if (active) active.classList.add('active');
-            }
-        });
-    }, { threshold: 0.4 });
-    sections.forEach(s => sectionObserver.observe(s));
-
-    // ─── BACK TO TOP ────────────────────────────────
-    const backTop = document.getElementById('back-top');
-    window.addEventListener('scroll', () => {
-        backTop.classList.toggle('show', window.scrollY > 400);
-    });
-
-    // ─── TYPING ANIMATION ───────────────────────────
-    const roles = ['Full-Stack Developer.', 'Laravel Expert.', 'API Architect.', 'Backend Engineer.'];
-    let ri = 0, ci = 0, deleting = false;
-    const typingEl = document.getElementById('typing-role');
-    function typeLoop() {
-        const current = roles[ri];
-        if (!deleting) {
-            typingEl.textContent = current.slice(0, ++ci);
-            if (ci === current.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
-        } else {
-            typingEl.textContent = current.slice(0, --ci);
-            if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
-        }
-        setTimeout(typeLoop, deleting ? 45 : 80);
-    }
-    typeLoop();
+(function(){
+var T={"nl": {"meta.title": "Hisham Joha — Oprichter & DevOps Specialist · MnBaladna", "nav.story": "Verhaal", "nav.tree": "Stamboom", "nav.apps": "Apps", "nav.press": "Pers", "nav.contact": "Contact", "hero.cmd": "→ de oprichter", "hero.role": "Oprichter & DevOps Specialist · MnBaladna", "hero.h": "Eén idee. Een heel <span class=\"o\">platform.</span>", "hero.p": "Ik wilde één webwinkel bouwen en liep tegen alles aan wat kleine winkels ook tegenkomen. Daarom bouwde ik MnBaladna: winkels, apps, betalen en bezorgen in één systeem, van de eerste regel code tot de lancering.", "hero.cta1": "Bekijk MnBaladna", "hero.cta2": "Lees mijn verhaal", "hero.badge": "Oprichter van<br><span class=\"o\">MnBaladna</span>", "story.k": "MIJN VERHAAL", "story.h": "Van één webwinkel naar een platform voor iedereen", "s1.t": "Het idee", "s1.p": "Een webwinkel voor levensmiddelen, met bezorging nog dezelfde dag. Al snel bleek de website het makkelijkste deel.", "s2.t": "De vraag", "s2.p": "Als het mij al zoveel moeite kost, hoe moet een kleine winkel dat dan doen? Heeft elke winkelier een eigen softwarebedrijf nodig?", "s3.t": "Vier jaar bouwen", "s3.p": "Leren en bouwen tegelijk. Toen studenten vroegen of ze mijn project als afstudeerproject mochten gebruiken, wist ik: dit is het waard.", "s4.t": "MnBaladna", "s4.p": "«من بلدنا», “uit ons land”: vertrouwde producten van winkels om de hoek, voor iedereen in Nederland.", "quote": "“Een compleet technisch systeem mag niet zo ingewikkeld of duur zijn dat kleine winkels de stap naar e-commerce niet zetten.”", "t1.t": "MBO ICT", "t1.p": "Applicatieontwikkeling, VISTA College", "t2.t": "Developer", "t2.p": "Laravel, API's en dashboards voor klanten", "t3.t": "Start MnBaladna", "t3.p": "Begin van de ontwikkeling van het platform", "t4.y": "Nov 2026", "t4.t": "Lancering", "t4.p": "KvK, App Store, tv en pers", "t5.y": "Nu", "t5.t": "Oprichter & DevOps", "t5.p": "De eerste winkels aansluiten", "n1": "steden en dorpen", "n2": "talen · AR NL EN DE", "n3": "diensten · 4 live", "n4": "apps + webapp", "n5": "begonnen met bouwen", "tree.k": "DE STAMBOOM", "tree.h": "Eén root. Alles wat eruit groeide.", "c1.t": "Voor klanten", "c1.l": "<li>Klantenapp voor Android &amp; iPhone</li><li>Webapp: web.mnbaladna.com</li><li>Boodschappen, eten, shop &amp; apotheek</li><li>Nu bestellen of later plannen</li><li>Helpcentrum in 4 talen</li>", "c2.t": "Voor winkeliers", "c2.l": "<li>Store-app voor bestellingen &amp; voorraad</li><li>Beheerpaneel met kassa (POS)</li><li>Eigen website per winkel</li><li>Coupons, banners &amp; reels</li><li>Rapporten over omzet &amp; btw</li>", "c3.t": "Voor bezorgers", "c3.l": "<li>Bezorgapp voor ritten</li><li>Tot 3 bestellingen tegelijk</li><li>Inkomsten &amp; fooien in de app</li><li>Fiets, e-bike, motor of auto</li><li>Freelance of in loondienst</li>", "apps.k": "DE APPS", "apps.h": "Drie apps, één systeem", "apps.p": "Op Google Play en de App Store, plus de webapp op web.mnbaladna.com.", "a1.p": "Voor klanten: winkelen, bestellen en volgen", "a2.p": "Voor winkeliers: bestellingen, voorraad, wallet", "a3.p": "Voor bezorgers: ritten en dagelijkse inkomsten", "v1": "Boodschappen", "v2": "Restaurants", "v3": "Retail", "v4": "Apotheek", "v5": "Pakketten", "v6": "Autoverhuur", "live": "● Live", "test": "● In test", "press.k": "IN DE PERS", "press.h": "Wat anderen schrijven", "p1.m": "TV · OMROEP ALMERE · 14 NOV 2026", "p1.t": "Sterrenkracht afl. 19 — interview met Hisham Joha", "p1.c": "▶ Bekijk video", "p2.m": "FOODCLICKS · 3 NOV 2026", "p2.c": "Lees artikel →", "p3.m": "TWINKLE · 22 DEC 2026", "p3.c": "Binnenkort in print", "ct.h": "Laten we praten.", "ct.p": "Pers, partners of je winkel op MnBaladna.", "ct.help": "Helpcentrum", "ct.web": "Webapp", "f.me": "Volg Hisham", "f.mn": "Volg MnBaladna · @mnbaladna", "copy": "Oprichter van MnBaladna"}, "en": {"meta.title": "Hisham Joha — Founder & DevOps Specialist · MnBaladna", "nav.story": "Story", "nav.tree": "Family tree", "nav.apps": "Apps", "nav.press": "Press", "nav.contact": "Contact", "hero.cmd": "→ the founder", "hero.role": "Founder & DevOps Specialist · MnBaladna", "hero.h": "One idea. A whole <span class=\"o\">platform.</span>", "hero.p": "I set out to build one online shop and ran into everything small shops run into. So I built MnBaladna: shops, apps, payments and delivery in one system, from the first line of code to launch.", "hero.cta1": "Visit MnBaladna", "hero.cta2": "Read my story", "hero.badge": "Founder of<br><span class=\"o\">MnBaladna</span>", "story.k": "MY STORY", "story.h": "From one online shop to a platform for everyone", "s1.t": "The idea", "s1.p": "An online grocery shop with same-day delivery. The website quickly turned out to be the easy part.", "s2.t": "The question", "s2.p": "If it's this hard for me, how is a small shop supposed to do it? Does every shop owner need their own software company?", "s3.t": "Four years of building", "s3.p": "Learning and building at the same time. When students asked to use my project as their graduation project, I knew it was worth it.", "s4.t": "MnBaladna", "s4.p": "«من بلدنا», “from our country”: familiar products from shops around the corner, for everyone in the Netherlands.", "quote": "“A complete technical system shouldn't be so complex or expensive that small shops never take the step into e-commerce.”", "t1.t": "MBO ICT", "t1.p": "Application development, VISTA College", "t2.t": "Developer", "t2.p": "Laravel, APIs and dashboards for clients", "t3.t": "MnBaladna begins", "t3.p": "Development of the platform starts", "t4.y": "Nov 2026", "t4.t": "Launch", "t4.p": "KvK, App Store, TV and press", "t5.y": "Now", "t5.t": "Founder & DevOps", "t5.p": "Onboarding the first shops", "n1": "cities and villages", "n2": "languages · AR NL EN DE", "n3": "services · 4 live", "n4": "apps + web app", "n5": "started building", "tree.k": "THE FAMILY TREE", "tree.h": "One root. Everything that grew from it.", "c1.t": "For customers", "c1.l": "<li>Customer app for Android &amp; iPhone</li><li>Web app: web.mnbaladna.com</li><li>Groceries, food, shop &amp; pharmacy</li><li>Order now or schedule for later</li><li>Help center in 4 languages</li>", "c2.t": "For shop owners", "c2.l": "<li>Store app for orders &amp; stock</li><li>Dashboard with point of sale (POS)</li><li>A website for every shop</li><li>Coupons, banners &amp; reels</li><li>Sales &amp; VAT reports</li>", "c3.t": "For couriers", "c3.l": "<li>Delivery app for trips</li><li>Up to 3 orders at once</li><li>Earnings &amp; tips in the app</li><li>Bike, e-bike, scooter or car</li><li>Freelance or employed</li>", "apps.k": "THE APPS", "apps.h": "Three apps, one system", "apps.p": "On Google Play and the App Store, plus the web app at web.mnbaladna.com.", "a1.p": "For customers: shop, order and track", "a2.p": "For shop owners: orders, stock, wallet", "a3.p": "For couriers: trips and daily earnings", "v1": "Groceries", "v2": "Restaurants", "v3": "Retail", "v4": "Pharmacy", "v5": "Parcels", "v6": "Car rental", "live": "● Live", "test": "● Testing", "press.k": "IN THE PRESS", "press.h": "What others write", "p1.m": "TV · OMROEP ALMERE · 14 NOV 2026", "p1.t": "Sterrenkracht ep. 19 — interview with Hisham Joha", "p1.c": "▶ Watch video", "p2.m": "FOODCLICKS · 3 NOV 2026", "p2.c": "Read article →", "p3.m": "TWINKLE · 22 DEC 2026", "p3.c": "Coming soon in print", "ct.h": "Let's talk.", "ct.p": "Press, partners or your shop on MnBaladna.", "ct.help": "Help center", "ct.web": "Web app", "f.me": "Follow Hisham", "f.mn": "Follow MnBaladna · @mnbaladna", "copy": "Founder of MnBaladna"}, "ar": {"meta.title": "هشام جحا — المؤسس وأخصائي DevOps · من بلدنا", "nav.story": "القصة", "nav.tree": "الشجرة", "nav.apps": "التطبيقات", "nav.press": "الإعلام", "nav.contact": "تواصل", "hero.cmd": "→ المؤسس", "hero.role": "المؤسس وأخصائي DevOps · من بلدنا", "hero.h": "فكرة واحدة. <span class=\"o\">منصة كاملة.</span>", "hero.p": "أردت أن أبني متجراً إلكترونياً واحداً، فواجهت كل ما تواجهه المتاجر الصغيرة. لذلك بنيت «من بلدنا»: متاجر وتطبيقات ودفع وتوصيل في نظام واحد، من أول سطر برمجي حتى الإطلاق.", "hero.cta1": "زر من بلدنا", "hero.cta2": "اقرأ قصتي", "hero.badge": "مؤسس<br><span class=\"o\">من بلدنا</span>", "story.k": "قصتي", "story.h": "من متجر إلكتروني واحد إلى منصة للجميع", "s1.t": "الفكرة", "s1.p": "متجر إلكتروني للمواد الغذائية مع توصيل في اليوم نفسه. وسرعان ما تبيّن أن الموقع هو الجزء الأسهل.", "s2.t": "السؤال", "s2.p": "إذا كان الأمر صعباً عليّ إلى هذا الحد، فكيف سيفعله متجر صغير؟ هل يحتاج كل صاحب متجر إلى شركة برمجيات خاصة به؟", "s3.t": "أربع سنوات من البناء", "s3.p": "تعلّمت وبنيت في الوقت نفسه. وحين طلب طلاب جامعيون استخدام مشروعي كمشروع تخرّج، عرفت أنه يستحق الاستمرار.", "s4.t": "من بلدنا", "s4.p": "«من بلدنا»: منتجات مألوفة من متاجر قريبة منك، لكل من يعيش في هولندا.", "quote": "«لا ينبغي أن يكون النظام التقني المتكامل معقّداً أو مكلفاً إلى درجة تمنع أصحاب المتاجر الصغيرة من دخول التجارة الإلكترونية.»", "t1.t": "دبلوم ICT", "t1.p": "تطوير التطبيقات، VISTA College", "t2.t": "مطوّر", "t2.p": "Laravel وواجهات API ولوحات تحكم للعملاء", "t3.t": "انطلاق من بلدنا", "t3.p": "بداية تطوير المنصة", "t4.y": "نوفمبر 2026", "t4.t": "الإطلاق", "t4.p": "غرفة التجارة، App Store، تلفزيون وصحافة", "t5.y": "الآن", "t5.t": "المؤسس و DevOps", "t5.p": "ضم المتاجر الأولى", "n1": "مدينة وقرية", "n2": "لغات · AR NL EN DE", "n3": "خدمات · 4 فعّالة", "n4": "تطبيقات + ويب", "n5": "بداية البناء", "tree.k": "الشجرة", "tree.h": "جذر واحد. وكل ما نما منه.", "c1.t": "للزبائن", "c1.l": "<li>تطبيق الزبائن لأندرويد وآيفون</li><li>تطبيق الويب: web.mnbaladna.com</li><li>بقالة، طعام، متجر وصيدلية</li><li>اطلب الآن أو جدول لاحقاً</li><li>مركز مساعدة بـ4 لغات</li>", "c2.t": "لأصحاب المتاجر", "c2.l": "<li>تطبيق المتجر للطلبات والمخزون</li><li>لوحة تحكم مع نقطة بيع (POS)</li><li>موقع خاص لكل متجر</li><li>كوبونات وبانرات وريلز</li><li>تقارير المبيعات والضريبة</li>", "c3.t": "للموصّلين", "c3.l": "<li>تطبيق التوصيل للرحلات</li><li>حتى 3 طلبات في وقت واحد</li><li>الأرباح والإكراميات في التطبيق</li><li>دراجة، دراجة كهربائية، سكوتر أو سيارة</li><li>عمل حر أو بعقد</li>", "apps.k": "التطبيقات", "apps.h": "ثلاثة تطبيقات، نظام واحد", "apps.p": "على Google Play وApp Store، إضافة إلى تطبيق الويب على web.mnbaladna.com.", "a1.p": "للزبائن: تسوّق واطلب وتابع", "a2.p": "لأصحاب المتاجر: الطلبات والمخزون والمحفظة", "a3.p": "للموصّلين: الرحلات والأرباح اليومية", "v1": "بقالة", "v2": "مطاعم", "v3": "متاجر", "v4": "صيدلية", "v5": "طرود", "v6": "تأجير سيارات", "live": "● فعّالة", "test": "● قيد التجربة", "press.k": "في الإعلام", "press.h": "ماذا كتب الآخرون", "p1.m": "تلفزيون · OMROEP ALMERE · 14 نوفمبر 2026", "p1.t": "Sterrenkracht الحلقة 19 — مقابلة مع هشام جحا", "p1.c": "▶ شاهد الفيديو", "p2.m": "FOODCLICKS · 3 نوفمبر 2026", "p2.c": "← اقرأ المقال", "p3.m": "TWINKLE · 22 ديسمبر 2026", "p3.c": "قريباً في النسخة المطبوعة", "ct.h": "لنتحدث.", "ct.p": "الصحافة، الشركاء، أو متجرك على من بلدنا.", "ct.help": "مركز المساعدة", "ct.web": "تطبيق الويب", "f.me": "تابع هشام", "f.mn": "تابع من بلدنا · @mnbaladna", "copy": "مؤسس من بلدنا"}};
+T.nl.name=T.en.name="Hisham Joha";T.ar.name="هشام جحا";
+function set(l){
+  if(!T[l])l="nl";
+  var d=T[l];
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.title=d["meta.title"];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k]!=null)el.innerHTML=d[k];});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false");});
+  try{localStorage.setItem("lang",l);}catch(e){}
+  var u=new URL(location.href);if(l==="nl")u.searchParams.delete("lang");else u.searchParams.set("lang",l);history.replaceState(null,"",u);
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.lang);});});
+var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("lang");}catch(e){}
+var l=q||s;
+if(l&&l!=="nl")set(l);
+document.getElementById("yr").textContent=new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
